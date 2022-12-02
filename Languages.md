@@ -69,3 +69,6 @@ And you can now import your updated CSV.
 After that, save the new database file and use it to replace the old one here:
 
 _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
+
+## TSV Exports
+I have generated TSV exports of all languages for convenience, which can be found [here](../MunchkinDigital/tree/main/localisation/tsv).
