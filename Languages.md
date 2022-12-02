@@ -45,6 +45,7 @@ At the moment the only ways around this are to:
 * disable internet access on the machine
 
 If the online localised content cannot be fetched (due to the above or an issue with the server), the game will instead get the localised text from the  Unity AssetBundle located here:
+
 _steamapps\common\Munchkin Digital\Munchkin_Data\StreamingAssets\Localization\win\localization_
 
 If said file AssetBundle does not exist, the game will rely on its last fetched online/AssetBundle copy, located here:
