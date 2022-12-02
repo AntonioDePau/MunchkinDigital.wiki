@@ -54,10 +54,17 @@ _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
 The "easiest" way to do this, at the moment, is to get the LocalizationDB.db file populate once and then set up a firewall rule to prevent it from being overwritten. You can then load the .db file as an SQL database and make the necessary changes.
 
 I suggest using this website: https://extendsclass.com/sqlite-browser.html
+
 Once you've loaded the database, you can select the **Lookup** table (which contains the keys and values for the game's text strings) and export the whole table in CSV format.
+
 The exported file can then easily be read as plain text or in _MS Excel/Google Spreadsheet_.
+
 When you're done updating the table, go back to the website, empty the **Lookup** table with the following query:
+
 `DELETE FROM 'Lookup'`
+
 And you can now import your updated CSV.
+
 After that, save the new database file and use it to replace the old one here:
+
 _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
