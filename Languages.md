@@ -48,7 +48,7 @@ This can be prevented by adding the following line to the **hosts** file located
 ```
 The above should prevent the localization file from being fetched while still allowing you to play online (for the moment).
 
-A host file with this modification can be found [here](../blob/main/localisation/hosts).
+A hosts file with this modification can be found [here](../blob/main/localisation/hosts).
 
 ### Local AssetBundle localization file
 If the online localized content cannot be fetched (due to the above or an issue with the server), the game will instead get the localized text from the  Unity AssetBundle located here:
@@ -141,6 +141,8 @@ Assets
 10. Paste it in this folder (replace the existing file, you can make a backup of it first if you want):
 
 `steamapps\common\Munchkin Digital\Munchkin_Data\StreamingAssets\Localization\win`
+
+Steps **2** to **5** (included) should be performed automatically by manually pasting the content of [this directory](../tree/main/localisation/Assets) within the **Assets** folder in your project's directory.
 
 ### Custom DB file
 For this you need to get the LocalizationDB.db file populated once and then [prevent the game from overwriting it](#online-localization-file). You can then load the .db file as an SQL database and make the necessary changes.
