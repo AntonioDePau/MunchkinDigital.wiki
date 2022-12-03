@@ -39,7 +39,7 @@ _\HKEY_CURRENT_USER\SOFTWARE\Dire Wolf Digital\Munchkin\SavedLocale_h2388595624_
 
 ## Specificities
 ### Online localization file
-The game will fetch the localised content from internet every time it is launched.
+The game will fetch the localized content from internet every time it is launched.
 
 This can be prevented by adding the following line to the **hosts** file located in:
 `C:\Windows\System32\drivers\etc\hosts`
@@ -49,7 +49,7 @@ This can be prevented by adding the following line to the **hosts** file located
 The above should prevent the localization file from being fetched while still allowing you to play online (for the moment).
 
 ### Local AssetBundle localization file
-If the online localised content cannot be fetched (due to the above or an issue with the server), the game will instead get the localised text from the  Unity AssetBundle located here:
+If the online localized content cannot be fetched (due to the above or an issue with the server), the game will instead get the localized text from the  Unity AssetBundle located here:
 
 _steamapps\common\Munchkin Digital\Munchkin_Data\StreamingAssets\Localization\win\localization_
 
@@ -57,7 +57,7 @@ _steamapps\common\Munchkin Digital\Munchkin_Data\StreamingAssets\Localization\wi
 If said file AssetBundle does not exist, the game will rely on its last fetched online/AssetBundle copy, located here:
 _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
 
-## Customising the game's text/localisation
+## Customising the game's text/localization
 There are 2 ways to do this, at the moment:
 
 ### Custom Unity Asset Bundle
@@ -164,4 +164,4 @@ Here's a screenshot of partial TUR localization done with the custom AssetBundle
 ![](https://i.imgur.com/qlrdH8P.png)
 
 ## TSV Exports
-I have generated TSV exports of all languages for convenience, which can be found [here](../tree/main/localisation/tsv).
+I have generated TSV exports of all languages for convenience, which can be found [here](../tree/main/localization/tsv).
