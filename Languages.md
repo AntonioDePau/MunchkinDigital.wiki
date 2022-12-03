@@ -55,19 +55,20 @@ _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
 There are 2 ways to do this, at the moment:
 
 ### Custom Unity Asset Bundle
-For this, you'll need to 
+For this, you'll need to set up a firewall rule to prevent the game from pulling the localization data from the servers, and then:
 
 1. Install Unity (2020.3.31f1, preferably) and start a new empty project.
 
-2. Create the following **folders** in the Project's _Assets_ tree:
-
+2. Create the Editor/Localization folders in the Project's _Assets_ tree:
+```
 Assets
-├── **Editor**
-│   └── **Localization**
+├── Editor
+│   └── Localization
 └── Scenes
+```
 
 3. In the _Assets/Editor/_ folder, create a new **C# Script** file named **Bundler** with the following content:
-`
+```
 using UnityEditor;
 using System.IO;
 
@@ -86,18 +87,52 @@ public class CreateAssetBundles
                                         BuildTarget.StandaloneWindows);
     }
 }
-`
+```
 
 4. Add the localization text file(s) with txt format in _Assets/Editor/Localization_:
+```
 Assets
-├── **Editor**
-│   └── **Localization**
-        ├──
-        ├──
-        ├──
-        ├──
-        ├──
-        ├──
+└── Editor
+    ├── Bundler
+    └── Localization
+        ├── cs_CZ.txt
+        ├── de_DE.txt
+        ├── en_US.txt
+        ├── es_ES.txt
+        ├── fr_FR.txt
+        ├── it_IT.txt
+        ├── ja_JP.txt
+        ├── pl_PL.txt
+        ├── ru_RU.txt
+        └── zh_CN.txt
+```
+(in theory you only need one text file)
+The text files contain the key of the strings and the value of the string, separated by an equal sign (=) and each string on a different line:
+```
+key1=text 1
+key2=text 2
+key3=text 3
+```
+
+5. For each text file, click on them in order to open the Inspector panel on the right and locate the **Asset Labels** section.
+Create a new (or select the existing) AssetBundle called "localization" (leave the second box empty)
+
+6. Right-click on any folder or file in your Unity project and click on **Build AssetBundles**
+
+7. There should now be a (new) **AssetBundles** folder in your Assets tree containing files including **localization**:
+```
+Assets
+└── AssetBundles
+    └── Localization
+```
+
+8. Right-click on **Localization** and click on **Show in Explorer**
+
+9. The folder containing this AssetBundle file should now have opened, select the **localization** file and copy it
+
+10. Paste it in this folder (replace the existing file, you can make a backup of it first if you want):
+
+`steamapps\common\Munchkin Digital\Munchkin_Data\StreamingAssets\Localization\win`
 
 ### Custom DB file
 For this you need to get the LocalizationDB.db file populated once and then set up a firewall rule to prevent it from being overwritten. You can then load the .db file as an SQL database and make the necessary changes.
