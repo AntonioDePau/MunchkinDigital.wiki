@@ -1,8 +1,8 @@
-## Changing the game's language
+# Changing the game's language
 Although English is the only available language for Early Access, there are other languages that can be displayed in-game by setting the corresponding hexadecimal (or decimal) value for the following registry key:
 _\HKEY_CURRENT_USER\SOFTWARE\Dire Wolf Digital\Munchkin\SavedLocale_h2388595624_
 
-## List of languages and values
+# List of languages and values
 
 | Language      | Hex value     | Decimal value |
 | ------------- | ------------- | ------------- |
@@ -34,14 +34,24 @@ _\HKEY_CURRENT_USER\SOFTWARE\Dire Wolf Digital\Munchkin\SavedLocale_h2388595624_
 | JPN           | 19            | 25            |
 | CZE           | 1a            | 26            |
 
-## Notes
+# Notes
 * Going to settings will revert the game back to ENG
 
-## Specificities
-### Online localization file
+# Specificities
+## Online localization file
 The game will fetch the localized content from internet every time it is launched.
 
-This can be prevented by adding the following line to the **hosts** file located in:
+There are multiple ways to prevent this.
+
+### Editing the game.cfg file
+1. Open the following file with a text editing tool:
+```steamapps\common\Munchkin Digital\Munchkin_Data\game.cfg```
+2. Remove or comment (# at the start of the line) the line that starts with:
+```BroadcastingLocalizationURL```
+3. Save the file
+
+### Hosts file
+adding the following line to the **hosts** file located in:
 `C:\Windows\System32\drivers\etc\hosts`
 ```
 127.0.0.1 munchkin.cdn.direwolfdigital.com
@@ -50,19 +60,19 @@ The above should prevent the localization file from being fetched while still al
 
 A hosts file with this modification can be found [here](../blob/main/localisation/hosts).
 
-### Local AssetBundle localization file
+## Local AssetBundle localization file
 If the online localized content cannot be fetched (due to the above or an issue with the server), the game will instead get the localized text from the  Unity AssetBundle located here:
 
 _steamapps\common\Munchkin Digital\Munchkin_Data\StreamingAssets\Localization\win\localization_
 
-### Local DB localization file
+## Local DB localization file
 If said file AssetBundle does not exist, the game will rely on its last fetched online/AssetBundle copy, located here:
 _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
 
-## Customising the game's text/localization
+# Customising the game's text/localization
 There are 2 ways to do this, at the moment:
 
-### Custom Unity Asset Bundle
+## Custom Unity Asset Bundle
 For this, you'll need to [prevent the game from pulling the localization data from the servers](#online-localization-file), and then:
 
 1. Install Unity (2020.3.31f1, preferably) and start a new empty project.
@@ -144,7 +154,7 @@ Assets
 
 Steps **2** to **5** (included) should be performed automatically by manually pasting the content of [this directory](../tree/main/localisation/Assets) within the **Assets** folder in your project's directory.
 
-### Custom DB file
+## Custom DB file
 For this you need to get the LocalizationDB.db file populated once and then [prevent the game from overwriting it](#online-localization-file). You can then load the .db file as an SQL database and make the necessary changes.
 
 I suggest using this website: https://extendsclass.com/sqlite-browser.html
@@ -163,9 +173,9 @@ After that, save the new database file and use it to replace the old one here:
 
 _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
 
-## Proof of concept
+# Proof of concept
 Here's a screenshot of partial TUR localization done with the custom AssetBundle method:
 ![](https://i.imgur.com/qlrdH8P.png)
 
-## TSV Exports
+# TSV Exports
 I have generated TSV exports of all languages for convenience, which can be found [here](../tree/main/localization/tsv).
