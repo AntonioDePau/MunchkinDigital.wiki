@@ -153,5 +153,9 @@ After that, save the new database file and use it to replace the old one here:
 
 _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
 
+## Proof of concept
+Here's a screenshot of partial TUR localization done with the custom AssetBundle method:
+![](https://i.imgur.com/qlrdH8P.png)
+
 ## TSV Exports
 I have generated TSV exports of all languages for convenience, which can be found [here](../tree/main/localisation/tsv).
