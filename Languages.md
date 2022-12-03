@@ -38,16 +38,22 @@ _\HKEY_CURRENT_USER\SOFTWARE\Dire Wolf Digital\Munchkin\SavedLocale_h2388595624_
 * Going to settings will revert the game back to ENG
 
 ## Specificities
+### Online localization file
 The game will fetch the localised content from internet every time it is launched.
 
-At the moment the only ways around this are to:
-* set up a firewall rule to block incoming TCP trafic for Munchkin.exe
-* disable internet access on the machine
+This can be prevented by adding the following line to the **hosts** file located in:
+`C:\Windows\System32\drivers\etc\hosts`
+```
+127.0.0.1 munchkin.cdn.direwolfdigital.com
+```
+The above should prevent the localization file from being fetched while still allowing you to play online (for the moment).
 
+### Local AssetBundle localization file
 If the online localised content cannot be fetched (due to the above or an issue with the server), the game will instead get the localised text from the  Unity AssetBundle located here:
 
 _steamapps\common\Munchkin Digital\Munchkin_Data\StreamingAssets\Localization\win\localization_
 
+### Local DB localization file
 If said file AssetBundle does not exist, the game will rely on its last fetched online/AssetBundle copy, located here:
 _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
 
@@ -55,7 +61,7 @@ _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
 There are 2 ways to do this, at the moment:
 
 ### Custom Unity Asset Bundle
-For this, you'll need to set up a firewall rule to prevent the game from pulling the localization data from the servers, and then:
+For this, you'll need to [prevent the game from pulling the localization data from the servers](#online-localization-file), and then:
 
 1. Install Unity (2020.3.31f1, preferably) and start a new empty project.
 
@@ -135,7 +141,7 @@ Assets
 `steamapps\common\Munchkin Digital\Munchkin_Data\StreamingAssets\Localization\win`
 
 ### Custom DB file
-For this you need to get the LocalizationDB.db file populated once and then set up a firewall rule to prevent it from being overwritten. You can then load the .db file as an SQL database and make the necessary changes.
+For this you need to get the LocalizationDB.db file populated once and then [prevent the game from overwriting it](#online-localization-file). You can then load the .db file as an SQL database and make the necessary changes.
 
 I suggest using this website: https://extendsclass.com/sqlite-browser.html
 
