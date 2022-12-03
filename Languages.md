@@ -131,10 +131,10 @@ Create a new (or select the existing) AssetBundle called "localization" (leave t
 ```
 Assets
 └── AssetBundles
-    └── Localization
+    └── localization
 ```
 
-8. Right-click on **Localization** and click on **Show in Explorer**
+8. Right-click on **localization** and click on **Show in Explorer**
 
 9. The folder containing this AssetBundle file should now have opened, select the **localization** file and copy it
 
