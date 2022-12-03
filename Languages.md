@@ -47,7 +47,8 @@ This can be prevented by adding the following line to the **hosts** file located
 127.0.0.1 munchkin.cdn.direwolfdigital.com
 ```
 The above should prevent the localization file from being fetched while still allowing you to play online (for the moment).
-A host file with this modification can be found [here](../tree/blob/main/localisation/hosts).
+
+A host file with this modification can be found [here](../blob/main/localisation/hosts).
 
 ### Local AssetBundle localization file
 If the online localized content cannot be fetched (due to the above or an issue with the server), the game will instead get the localized text from the  Unity AssetBundle located here:
