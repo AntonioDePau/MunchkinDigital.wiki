@@ -52,7 +52,55 @@ If said file AssetBundle does not exist, the game will rely on its last fetched 
 _AppData\LocalLow\Dire Wolf Digital\Munchkin\LocalizationDB.db_
 
 ## Customising the game's text/localisation
-The "easiest" way to do this, at the moment, is to get the LocalizationDB.db file populate once and then set up a firewall rule to prevent it from being overwritten. You can then load the .db file as an SQL database and make the necessary changes.
+There are 2 ways to do this, at the moment:
+
+### Custom Unity Asset Bundle
+For this, you'll need to 
+
+1. Install Unity (2020.3.31f1, preferably) and start a new empty project.
+
+2. Create the following **folders** in the Project's _Assets_ tree:
+
+Assets
+├── **Editor**
+│   └── **Localization**
+└── Scenes
+
+3. In the _Assets/Editor/_ folder, create a new **C# Script** file named **Bundler** with the following content:
+`
+using UnityEditor;
+using System.IO;
+
+public class CreateAssetBundles
+{
+    [MenuItem("Assets/Build AssetBundles")]
+    static void BuildAllAssetBundles()
+    {
+        string assetBundleDirectory = "Assets/AssetBundles";
+        if(!Directory.Exists(assetBundleDirectory))
+        {
+            Directory.CreateDirectory(assetBundleDirectory);
+        }
+        BuildPipeline.BuildAssetBundles(assetBundleDirectory, 
+                                        BuildAssetBundleOptions.None, 
+                                        BuildTarget.StandaloneWindows);
+    }
+}
+`
+
+4. Add the localization text file(s) with txt format in _Assets/Editor/Localization_:
+Assets
+├── **Editor**
+│   └── **Localization**
+        ├──
+        ├──
+        ├──
+        ├──
+        ├──
+        ├──
+
+### Custom DB file
+For this you need to get the LocalizationDB.db file populated once and then set up a firewall rule to prevent it from being overwritten. You can then load the .db file as an SQL database and make the necessary changes.
 
 I suggest using this website: https://extendsclass.com/sqlite-browser.html
 
